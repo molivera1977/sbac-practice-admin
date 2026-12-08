@@ -42,6 +42,9 @@
       window: ['2026-11-24', '2026-12-04'], teachers: [{ name: 'Mr. Olivera' }], repo: 'sbac-base-ten-iab-review' },
     { grade: 4, subject: 'Math', kind: 'IAB', title: 'Number & Operations in Base Ten', std: '',
       window: ['2026-11-24', '2026-12-04'], teachers: [{ name: 'Mrs. Wright' }], repo: 'sbac-base-ten-iab-wright' },
+    // Mrs. Wright's copy of Mr. O's Grade 4 Inferences (Informational) FIAB site (Marcos 12/8/2026: "Push all, tests open")
+    { grade: 4, subject: 'Reading', kind: 'FIAB', title: 'Make & Support Inferences (Informational)', std: 'RI.4.1–RI.4.2',
+      window: ['2026-12-07', '2026-12-11'], teachers: [{ name: 'Mrs. Wright' }], repo: 'sbac-inferences-info-fiab-wright' },
     { grade: 5, subject: 'Math', kind: 'FIAB', title: 'Add & Subtract with Equivalent Fractions', std: '',
       window: ['2026-11-17', '2026-11-23'], teachers: [{ name: 'Ms. Pudill', cls: 'pudill' }, { name: 'Mrs. Krotki', cls: 'krotki' }], repo: 'sbac-g5-fractions-fiab' },
     { grade: 5, subject: 'Reading', kind: 'FIAB', title: 'Make & Support Inferences (Informational)', std: 'RI.5.1–RI.5.2',
