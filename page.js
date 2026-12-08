@@ -43,15 +43,12 @@
     { grade: 4, subject: 'Math', kind: 'IAB', title: 'Number & Operations in Base Ten', std: '',
       window: ['2026-11-24', '2026-12-04'], teachers: [{ name: 'Mrs. Wright' }], repo: 'sbac-base-ten-iab-wright' },
     // Mr. O's Grade 4 Inferences (Informational) FIAB site and Mrs. Wright's copy of it (Marcos 12/8/2026: "Push all, tests
-    // open" for hers, then "Yes, add both" for his and his Listening site)
+    // open" for hers, then "Yes, add both" for his). His Listening site stays OFF this list (Marcos 12/8: "dont put listening
+    // site on that admin list").
     { grade: 4, subject: 'Reading', kind: 'FIAB', title: 'Make & Support Inferences (Informational)', std: 'RI.4.1–RI.4.2',
       window: ['2026-12-07', '2026-12-11'], teachers: [{ name: 'Mr. Olivera' }], repo: 'sbac-inferences-info-fiab-review' },
     { grade: 4, subject: 'Reading', kind: 'FIAB', title: 'Make & Support Inferences (Informational)', std: 'RI.4.1–RI.4.2',
       window: ['2026-12-07', '2026-12-11'], teachers: [{ name: 'Mrs. Wright' }], repo: 'sbac-inferences-info-fiab-wright' },
-    // Listen/Interpret is not on the district ELA FIAB/IAB schedule (window: null): practice for the listening items of the
-    // interim and the SBAC. Its four parts are still closed to students; the teacher / admin view opens every part.
-    { grade: 4, subject: 'Listening', kind: 'FIAB', title: 'Listen/Interpret', std: 'SL.4.2–SL.4.3',
-      window: null, teachers: [{ name: 'Mr. Olivera' }], repo: 'sbac-listening-fiab-review' },
     { grade: 5, subject: 'Math', kind: 'FIAB', title: 'Add & Subtract with Equivalent Fractions', std: '',
       window: ['2026-11-17', '2026-11-23'], teachers: [{ name: 'Ms. Pudill', cls: 'pudill' }, { name: 'Mrs. Krotki', cls: 'krotki' }], repo: 'sbac-g5-fractions-fiab' },
     { grade: 5, subject: 'Reading', kind: 'FIAB', title: 'Make & Support Inferences (Informational)', std: 'RI.5.1–RI.5.2',
@@ -66,9 +63,7 @@
   const md = iso => { const t = day(iso); return `${t.getMonth() + 1}/${t.getDate()}`; };
   const today = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
   // where today sits against a window: open now, coming, or done
-  function windowNote(win) {
-    if (!win) return { cls: 'w-none', text: 'Not on the district test schedule' };   // Listening (12/8)
-    const [a, b] = win;
+  function windowNote([a, b]) {
     const span = `${md(a)}–${md(b)}`;
     if (today < day(a)) return { cls: 'w-soon', text: `Test window ${span}` };
     if (today > day(b)) return { cls: 'w-past', text: `Test window was ${span}` };
@@ -163,9 +158,7 @@
 
   const grades = [...new Set(shown.map(s => s.grade))].sort((a, b) => a - b);
   document.getElementById('grades').innerHTML = grades.map(g => {
-    // by window; a site with no district window goes last (12/8: Listening)
-    const start = s => (s.window ? day(s.window[0]).getTime() : Infinity);
-    const list = shown.filter(s => s.grade === g).sort((a, b) => (start(a) < start(b) ? -1 : start(a) > start(b) ? 1 : 0));
+    const list = shown.filter(s => s.grade === g).sort((a, b) => day(a.window[0]) - day(b.window[0]));
     return `<section class="grade" id="grade-${g}"><h2>Grade ${g}</h2><div class="cards">${list.map(cardHTML).join('')}</div></section>`;
   }).join('');
 
